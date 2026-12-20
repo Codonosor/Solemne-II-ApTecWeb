@@ -1,0 +1,81 @@
+﻿<div class="cabecera-lista">
+  <div>
+    <h2 class="titulo-seccion">Proyectos</h2>
+    <p class="subtitulo-lista">Gestiona tus proyectos activos, finalizados y pendientes.</p>
+  </div>
+  <a mat-raised-button color="primary" routerLink="/proyectos/nuevo" class="btn-nuevo">
+    + Nuevo Proyecto
+  </a>
+</div>
+
+<!-- Barra de búsqueda y filtros -->
+<mat-card class="tarjeta-fria panel-filtros">
+  <div class="fila-filtros">
+    <div class="grupo-busqueda">
+      <mat-form-field appearance="outline" class="campo-buscar" subscriptSizing="dynamic">
+        <mat-label>Buscar proyecto o entregable</mat-label>
+        <input
+          matInput
+          [(ngModel)]="buscarTexto"
+          (keyup.enter)="cargarProyectos()"
+          placeholder="Ej. E-Commerce, Wireframes..."
+        />
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="cargarProyectos()">
+        Buscar
+      </button>
+    </div>
+
+    <mat-form-field appearance="outline" class="campo-select" subscriptSizing="dynamic">
+      <mat-label>Cliente</mat-label>
+      <mat-select [(ngModel)]="filtroCliente" (selectionChange)="cargarProyectos()">
+        <mat-option value="">Todos los clientes</mat-option>
+        @for (c of clientes(); track c.id) {
+          <mat-option [value]="c.id.toString()">{{ c.nombre }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo-select" subscriptSizing="dynamic">
+      <mat-label>Estado</mat-label>
+      <mat-select [(ngModel)]="filtroEstado" (selectionChange)="cargarProyectos()">
+        <mat-option value="">Todos los estados</mat-option>
+        <mat-option value="PENDIENTE">Pendiente</mat-option>
+        <mat-option value="EN_PROGRESO">En progreso</mat-option>
+        <mat-option value="FINALIZADO">Finalizado</mat-option>
+        <mat-option value="ATRASADO">Atrasado</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo-select" subscriptSizing="dynamic">
+      <mat-label>Prioridad</mat-label>
+      <mat-select [(ngModel)]="filtroPrioridad" (selectionChange)="cargarProyectos()">
+        <mat-option value="">Todas</mat-option>
+        <mat-option value="ALTA">Alta</mat-option>
+        <mat-option value="MEDIA">Media</mat-option>
+        <mat-option value="BAJA">Baja</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button color="primary" (click)="limpiarFiltros()">
+      Limpiar
+    </button>
+  </div>
+</mat-card>
+
+@if (cargando()) {
+  <mat-progress-bar mode="indeterminate" class="barra-carga"></mat-progress-bar>
+}
+
+@if (!cargando() && proyectos().length === 0) {
+  <mat-card class="tarjeta-fria estado-vacio">
+    <p>No se encontraron proyectos con los filtros seleccionados.</p>
+    <button mat-stroked-button color="primary" (click)="limpiarFiltros()">Ver todos</button>
+  </mat-card>
+} @else {
+  <div class="grilla-proyectos">
+    @for (proyecto of proyectos(); track proyecto.id) {
+      <app-tarjeta-proyecto [proyecto]="proyecto" />
+    }
+  </div>
+}

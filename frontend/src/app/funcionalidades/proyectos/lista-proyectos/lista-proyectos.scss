@@ -1,0 +1,58 @@
+﻿.cabecera-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.subtitulo-lista {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.panel-filtros {
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.fila-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.grupo-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 280px;
+}
+
+.campo-buscar {
+  flex: 1;
+}
+
+.campo-select {
+  flex: 1 1 150px;
+  min-width: 145px;
+}
+
+.barra-carga {
+  margin-bottom: 16px;
+}
+
+.grilla-proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.estado-vacio {
+  padding: 32px 16px;
+  text-align: center;
+  color: #64748b;
+}
