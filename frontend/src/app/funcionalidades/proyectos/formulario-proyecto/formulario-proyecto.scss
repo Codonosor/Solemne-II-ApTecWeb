@@ -1,0 +1,71 @@
+﻿.contenedor-form {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.tarjeta-form {
+  padding: 24px;
+}
+
+.campos-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fila-cliente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.campo-flex {
+  flex: 1 1 260px;
+}
+
+.caja-nuevo-cliente {
+  background: #f0f7ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.caja-nuevo-cliente h4 {
+  margin: 0 0 4px 0;
+  color: #0d47a1;
+  font-size: 14px;
+}
+
+.grilla-dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+
+.grilla-tres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.error-general {
+  background: #eff6ff;
+  border: 1px solid #1d4ed8;
+  color: #1e3a8a;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.acciones-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}

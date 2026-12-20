@@ -1,0 +1,48 @@
+﻿<h2 mat-dialog-title class="titulo-dialogo">Agregar Entregable</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="formulario" class="campos-entregable">
+    <mat-form-field appearance="outline">
+      <mat-label>Título del entregable</mat-label>
+      <input matInput formControlName="titulo" placeholder="Ej. Prototipo en Figma" />
+      @if (formulario.get('titulo')?.hasError('required')) {
+        <mat-error>El título es obligatorio.</mat-error>
+      } @else if (formulario.get('titulo')?.hasError('minlength')) {
+        <mat-error>Mínimo 3 caracteres.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput rows="2" formControlName="descripcion" placeholder="Detalle del entregable..."></textarea>
+      @if (formulario.get('descripcion')?.hasError('required')) {
+        <mat-error>La descripción es obligatoria.</mat-error>
+      } @else if (formulario.get('descripcion')?.hasError('minlength')) {
+        <mat-error>Mínimo 5 caracteres.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Fecha límite</mat-label>
+      <input matInput type="date" formControlName="fecha_limite" />
+      <mat-error>La fecha límite es obligatoria.</mat-error>
+    </mat-form-field>
+
+    <div class="selector-archivo">
+      <label class="etiqueta-archivo">Archivo adjunto (simulado)</label>
+      <input type="file" (change)="alSeleccionarArchivo($event)" />
+      @if (archivoNombre()) {
+        <span class="chip-archivo">
+          {{ archivoNombre() }} ({{ archivoTamanoKb() }} KB)
+        </span>
+      }
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button color="primary" (click)="cerrar()">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="guardando()" (click)="guardar()">
+    {{ guardando() ? 'Guardando...' : 'Guardar entregable' }}
+  </button>
+</mat-dialog-actions>

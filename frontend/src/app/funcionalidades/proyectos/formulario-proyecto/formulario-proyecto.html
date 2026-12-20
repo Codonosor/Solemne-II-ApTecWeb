@@ -1,0 +1,108 @@
+﻿<div class="contenedor-form">
+  <mat-card class="tarjeta-fria tarjeta-form">
+    <h2 class="titulo-seccion">{{ esEdicion() ? 'Editar Proyecto' : 'Nuevo Proyecto' }}</h2>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" class="campos-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Título del proyecto</mat-label>
+        <input matInput formControlName="titulo" placeholder="Ej. Rediseño Web Corporativa" />
+        @if (formulario.get('titulo')?.hasError('required')) {
+          <mat-error>El título es obligatorio.</mat-error>
+        } @else if (formulario.get('titulo')?.hasError('minlength')) {
+          <mat-error>Debe tener al menos 3 caracteres.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Descripción</mat-label>
+        <textarea matInput rows="3" formControlName="descripcion" placeholder="Describe el alcance del proyecto..."></textarea>
+        @if (formulario.get('descripcion')?.hasError('required')) {
+          <mat-error>La descripción es obligatoria.</mat-error>
+        } @else if (formulario.get('descripcion')?.hasError('minlength')) {
+          <mat-error>Debe tener al menos 10 caracteres.</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="fila-cliente">
+        <mat-form-field appearance="outline" class="campo-flex">
+          <mat-label>Cliente</mat-label>
+          <mat-select formControlName="cliente">
+            @for (c of clientes(); track c.id) {
+              <mat-option [value]="c.id">{{ c.nombre }}{{ c.empresa ? ' (' + c.empresa + ')' : '' }}</mat-option>
+            }
+          </mat-select>
+          @if (formulario.get('cliente')?.hasError('required')) {
+            <mat-error>Selecciona un cliente.</mat-error>
+          }
+        </mat-form-field>
+
+        <button type="button" mat-stroked-button color="primary" (click)="mostrarNuevoCliente.set(!mostrarNuevoCliente())">
+          {{ mostrarNuevoCliente() ? 'Cancelar cliente' : '+ Nuevo cliente' }}
+        </button>
+      </div>
+
+      @if (mostrarNuevoCliente()) {
+        <div class="caja-nuevo-cliente" [formGroup]="formCliente">
+          <h4>Registrar cliente rápido</h4>
+          <div class="grilla-dos">
+            <mat-form-field appearance="outline">
+              <mat-label>Nombre</mat-label>
+              <input matInput formControlName="nombre" />
+              <mat-error>Nombre obligatorio.</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Empresa (opcional)</mat-label>
+              <input matInput formControlName="empresa" />
+            </mat-form-field>
+          </div>
+          <div class="grilla-dos">
+            <mat-form-field appearance="outline">
+              <mat-label>Correo</mat-label>
+              <input matInput type="email" formControlName="correo" />
+              <mat-error>Ingresa un correo válido.</mat-error>
+            </mat-form-field>
+            <button type="button" mat-raised-button color="primary" (click)="crearClienteRapido()">
+              Guardar cliente
+            </button>
+          </div>
+        </div>
+      }
+
+      <div class="grilla-tres">
+        <mat-form-field appearance="outline">
+          <mat-label>Prioridad</mat-label>
+          <mat-select formControlName="prioridad">
+            <mat-option value="BAJA">Baja</mat-option>
+            <mat-option value="MEDIA">Media</mat-option>
+            <mat-option value="ALTA">Alta</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de inicio</mat-label>
+          <input matInput type="date" formControlName="fecha_inicio" />
+          <mat-error>Fecha de inicio obligatoria.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha de entrega</mat-label>
+          <input matInput type="date" formControlName="fecha_entrega" />
+          <mat-error>Fecha de entrega obligatoria.</mat-error>
+        </mat-form-field>
+      </div>
+
+      @if (formulario.hasError('fechasInvalidas') && formulario.get('fecha_entrega')?.touched) {
+        <div class="error-general">
+          La fecha de entrega no puede ser anterior a la fecha de inicio.
+        </div>
+      }
+
+      <div class="acciones-form">
+        <a mat-stroked-button color="primary" routerLink="/proyectos">Cancelar</a>
+        <button mat-raised-button color="primary" type="submit" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : (esEdicion() ? 'Actualizar proyecto' : 'Crear proyecto') }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</div>
