@@ -1,3 +1,10 @@
-import { Routes } from '@angular/router';
+﻿import { Routes } from '@angular/router';
+import { TableroComponent } from './funcionalidades/tablero/tablero';
+import { ListaProyectosComponent } from './funcionalidades/proyectos/lista-proyectos/lista-proyectos';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', redirectTo: 'tablero', pathMatch: 'full' },
+  { path: 'tablero', component: TableroComponent },
+  { path: 'proyectos', component: ListaProyectosComponent },
+  { path: '**', redirectTo: 'tablero' },
+];

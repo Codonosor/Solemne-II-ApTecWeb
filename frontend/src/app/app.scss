@@ -1,0 +1,55 @@
+﻿.barra-superior {
+  background-color: #1565c0;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 20px;
+  min-height: 64px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: #e3f2fd;
+  color: #1565c0;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nombre {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.subtitulo {
+  font-size: 11px;
+  color: #bbdefb;
+}
+
+.navegacion {
+  display: flex;
+  gap: 6px;
+}
+
+.navegacion a {
+  color: #e3f2fd;
+}
+
+.enlace-activo {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+  font-weight: 600;
+}
