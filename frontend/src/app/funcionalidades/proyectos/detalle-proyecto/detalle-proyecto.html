@@ -1,0 +1,128 @@
+﻿@if (cargando()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+@if (proyecto(); as p) {
+  <div class="acciones-superiores">
+    <a mat-stroked-button color="primary" routerLink="/proyectos">← Volver a proyectos</a>
+    <a mat-stroked-button color="primary" [routerLink]="['/proyectos', p.id, 'editar']">Editar proyecto</a>
+  </div>
+
+  <!-- Cabecera y cambio manual de estado -->
+  <mat-card class="tarjeta-fria bloque-cabecera">
+    <div class="fila-titulo">
+      <div>
+        <div class="titulo-con-estado">
+          <h2 class="titulo-seccion">{{ p.titulo }}</h2>
+          <app-insignia-estado [codigo]="p.estado" [texto]="p.estado_display" />
+        </div>
+        <p class="meta">
+          Cliente: <strong>{{ p.cliente_nombre }}</strong>
+          {{ p.cliente_empresa ? '(' + p.cliente_empresa + ')' : '' }}
+          · Prioridad: <strong>{{ p.prioridad_display }}</strong>
+          · Inicio: {{ p.fecha_inicio }} · Entrega: {{ p.fecha_entrega }}
+        </p>
+      </div>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="selector-estado">
+        <mat-label>Estado manual</mat-label>
+        <mat-select [value]="p.estado" (selectionChange)="cambiarEstado($event.value)">
+          <mat-option value="PENDIENTE">Pendiente</mat-option>
+          <mat-option value="EN_PROGRESO">En progreso</mat-option>
+          <mat-option value="ATRASADO">Atrasado</mat-option>
+          <mat-option value="FINALIZADO">Finalizado</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <p class="descripcion">{{ p.descripcion }}</p>
+
+    <div class="progreso">
+      <div class="progreso-fila">
+        <span>Progreso del proyecto</span>
+        <strong>{{ p.progreso }}%</strong>
+      </div>
+      <mat-progress-bar mode="determinate" [value]="p.progreso"></mat-progress-bar>
+    </div>
+  </mat-card>
+
+  <div class="grilla-detalle">
+    <!-- Entregables -->
+    <mat-card class="tarjeta-fria bloque-seccion">
+      <div class="cabecera-seccion">
+        <h3>Entregables ({{ p.entregables.length }})</h3>
+        <button mat-raised-button color="primary" (click)="abrirDialogoEntregable()">
+          + Agregar entregable
+        </button>
+      </div>
+
+      @if (p.entregables.length === 0) {
+        <p class="texto-vacio">Aún no hay entregables registrados.</p>
+      } @else {
+        <div class="lista-items">
+          @for (e of p.entregables; track e.id) {
+            <div class="item-entregable" [class.item-atrasado]="e.esta_atrasado">
+              <div class="info-entregable">
+                <div class="fila-entregable">
+                  <strong>{{ e.titulo }}</strong>
+                  <app-insignia-estado
+                    [codigo]="e.esta_atrasado ? 'ATRASADO' : e.estado"
+                    [texto]="e.esta_atrasado ? 'Atrasado' : e.estado_display"
+                  />
+                </div>
+                <p class="desc-entregable">{{ e.descripcion }}</p>
+                <div class="meta-entregable">
+                  <span>Límite: {{ e.fecha_limite }}</span>
+                  @if (e.archivo_nombre) {
+                    <span>· Archivo: {{ e.archivo_nombre }} ({{ e.archivo_tamano_kb }} KB)</span>
+                  }
+                </div>
+              </div>
+
+              @if (e.estado === 'PENDIENTE') {
+                <button mat-stroked-button color="primary" (click)="completarEntregable(e.id)">
+                  Marcar entregado
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+    </mat-card>
+
+    <!-- Comentarios del cliente -->
+    <mat-card class="tarjeta-fria bloque-seccion">
+      <h3>Comentarios del Cliente ({{ p.comentarios.length }})</h3>
+
+      <form [formGroup]="formComentario" (ngSubmit)="agregarComentario()" class="form-comentario">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Nombre del cliente / autor</mat-label>
+          <input matInput formControlName="autor" placeholder="Ej. Camila Rojas" />
+          <mat-error>El autor es obligatorio.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Comentario</mat-label>
+          <textarea matInput rows="2" formControlName="contenido" placeholder="Escribe el comentario..."></textarea>
+          <mat-error>Ingresa un comentario válido.</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit">Registrar comentario</button>
+      </form>
+
+      <div class="lista-items">
+        @for (c of p.comentarios; track c.id) {
+          <div class="item-comentario">
+            <div class="autor-comentario">
+              <strong>{{ c.autor }}</strong>
+              <span>{{ c.creado_en | date: 'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            <p>{{ c.contenido }}</p>
+          </div>
+        } @empty {
+          <p class="texto-vacio">Sin comentarios registrados.</p>
+        }
+      </div>
+    </mat-card>
+  </div>
+}
