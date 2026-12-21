@@ -1,0 +1,95 @@
+﻿.grilla-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.metrica {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.alerta-card {
+  background-color: #f0f7ff !important;
+  border-color: #93c5fd;
+}
+
+.etiqueta {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.valor {
+  font-size: 28px;
+  color: #0d47a1;
+}
+
+.valor.azul { color: #1976d2; }
+.valor.celeste { color: #0284c7; }
+.valor.oscuro { color: #1d4ed8; }
+
+.grilla-graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.panel-grafico {
+  padding: 20px;
+}
+
+.panel-grafico h3 {
+  margin: 0 0 14px;
+  color: #0d47a1;
+  font-size: 16px;
+}
+
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fila-barra {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #334155;
+}
+
+.panel-promedio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.texto-ayuda {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.centro-promedio {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.circulo-progreso {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 6px solid #1976d2;
+  background: #e3f2fd;
+  color: #0d47a1;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

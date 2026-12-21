@@ -1,0 +1,82 @@
+﻿@if (cargando()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+@if (resumen(); as r) {
+  <app-banner-alertas [alertas]="r.alertas" />
+
+  <h2 class="titulo-seccion">Tablero de Proyectos</h2>
+
+  <!-- Tarjetas resumen -->
+  <div class="grilla-metricas">
+    <mat-card class="tarjeta-fria metrica">
+      <span class="etiqueta">Total Proyectos</span>
+      <strong class="valor">{{ r.total_proyectos }}</strong>
+    </mat-card>
+    <mat-card class="tarjeta-fria metrica">
+      <span class="etiqueta">En Progreso</span>
+      <strong class="valor azul">{{ r.por_estado.EN_PROGRESO }}</strong>
+    </mat-card>
+    <mat-card class="tarjeta-fria metrica">
+      <span class="etiqueta">Finalizados</span>
+      <strong class="valor celeste">{{ r.por_estado.FINALIZADO }}</strong>
+    </mat-card>
+    <mat-card class="tarjeta-fria metrica alerta-card">
+      <span class="etiqueta">Atrasados</span>
+      <strong class="valor oscuro">{{ r.por_estado.ATRASADO }}</strong>
+    </mat-card>
+  </div>
+
+  <!-- Reportes visuales -->
+  <div class="grilla-graficos">
+    <mat-card class="tarjeta-fria panel-grafico">
+      <h3>Distribución por Estado</h3>
+      <div class="barras">
+        <div>
+          <div class="fila-barra">
+            <span>En progreso</span>
+            <strong>{{ porcentaje(r.por_estado.EN_PROGRESO, r.total_proyectos) }}%</strong>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="porcentaje(r.por_estado.EN_PROGRESO, r.total_proyectos)"></mat-progress-bar>
+        </div>
+
+        <div>
+          <div class="fila-barra">
+            <span>Finalizado</span>
+            <strong>{{ porcentaje(r.por_estado.FINALIZADO, r.total_proyectos) }}%</strong>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="porcentaje(r.por_estado.FINALIZADO, r.total_proyectos)"></mat-progress-bar>
+        </div>
+
+        <div>
+          <div class="fila-barra">
+            <span>Pendiente</span>
+            <strong>{{ porcentaje(r.por_estado.PENDIENTE, r.total_proyectos) }}%</strong>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="porcentaje(r.por_estado.PENDIENTE, r.total_proyectos)"></mat-progress-bar>
+        </div>
+
+        <div>
+          <div class="fila-barra">
+            <span>Atrasado</span>
+            <strong>{{ porcentaje(r.por_estado.ATRASADO, r.total_proyectos) }}%</strong>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="porcentaje(r.por_estado.ATRASADO, r.total_proyectos)"></mat-progress-bar>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-card class="tarjeta-fria panel-grafico panel-promedio">
+      <div>
+        <h3>Progreso Promedio Global</h3>
+        <p class="texto-ayuda">Promedio calculado según los entregables completados en todos los proyectos.</p>
+      </div>
+
+      <div class="centro-promedio">
+        <div class="circulo-progreso">{{ r.progreso_promedio }}%</div>
+      </div>
+
+      <a mat-raised-button color="primary" routerLink="/proyectos">Ir a Proyectos</a>
+    </mat-card>
+  </div>
+}
